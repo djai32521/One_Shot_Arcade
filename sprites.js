@@ -1,0 +1,95 @@
+// 원샷 아케이드 — 16색 'CRT-16' 팔레트, 기본 캐릭터 픽셀 아트, 데모용 Gemini 예시 캐비닛
+(() => {
+  const PAL = {
+    k: "#0d0b1a", w: "#f4f4f4", r: "#e83b3b", o: "#f7963a", y: "#ffd93d", g: "#4ad66d", G: "#1f7a4a", b: "#3d7bff",
+    B: "#23308a", c: "#4fe0f0", p: "#b45cff", P: "#ff6fb5", n: "#8a5a3c", s: "#f2c29b", a: "#8892a8", d: "#3a3f55",
+  };
+  const PRESETS = {
+    cat: [
+      "................",
+      "..kk.......kk...",
+      ".kook.....kook..",
+      ".koookkkkkoook..",
+      ".kooooooooooook.",
+      "koowkooooowkook.",
+      "kookkoooookkook.",
+      "kooooooPoooooook",
+      "kooooookoooooook",
+      ".kooookwkoooook.",
+      "..kooooooooook..",
+      "..koookkkkoook..",
+      ".koook....koook.",
+      ".kook......kook.",
+      ".kkk........kkk.",
+      "................",
+    ],
+    robot: [
+      ".......kk.......",
+      ".......rr.......",
+      "...kkkkkkkkkk...",
+      "...kaaaaaaaak...",
+      "...kakkaakkak...",
+      "...kakcaakcak...",
+      "...kaaaaaaaak...",
+      "...kaakkkkaak...",
+      "...kkkkkkkkkk...",
+      ".kk.kbbbbbbk.kk.",
+      ".kakkbybbybkkak.",
+      ".ka.kbbbbbbk.ak.",
+      "....kbbbbbbk....",
+      "....kkk..kkk....",
+      "....kak..kak....",
+      "....kkk..kkk....",
+    ],
+    slime: [
+      "................",
+      "................",
+      "......kkkk......",
+      "....kkggggkk....",
+      "...kgggwwgggk...",
+      "..kggggwggggGk..",
+      "..kgggggggggGk..",
+      ".kggkkgggkkggGk.",
+      ".kggkwgggkwggGk.",
+      ".kggggggggggggk.",
+      ".kgggggPPgggggk.",
+      ".kGggggggggggGk.",
+      "..kGGGGGGGGGGk..",
+      "...kkkkkkkkkk...",
+      "................",
+      "................",
+    ],
+  };
+  // 글리치(적) 기본 모양 — 색은 게임에서 칠함 (x = 몸, e = 눈 흰자, i = 눈동자)
+  const GLITCH = [
+    "......xxxx......",
+    "....xxxxxxxx....",
+    "...xxxxxxxxxx...",
+    "..xxxxxxxxxxxx..",
+    "..xxeexxxxeexx..",
+    ".xxeeiixxeeiixx.",
+    ".xxeeiixxeeiixx.",
+    ".xxxeexxxxeexxx.",
+    ".xxxxxxxxxxxxxx.",
+    ".xxxxxxxxxxxxxx.",
+    ".xxxxxxxxxxxxxx.",
+    ".xxxxxxxxxxxxxx.",
+    ".xx.xxx..xxx.xx.",
+    ".x...xx..xx...x.",
+    "................",
+    "................",
+  ];
+  const CAB = {
+    ko: {
+      basic: { title: "원샷 아케이드", hero: "픽셀 히어로", tagline: "코인 한 개, 목숨 세 개, 사진 한 장!", enemies: [["버그", "빨강 — 끝까지 쫓아온다"], ["노이즈", "분홍 — 앞길을 막는다"], ["랙", "하늘 — 제멋대로 돈다"], ["픽셀깨짐", "주황 — 구석을 지킨다"]] },
+      demo: { title: "고양이 대소동: 브라운관의 밤", hero: "치즈냥 '모찌'", tagline: "츄르 코인을 모두 모아라 — 글리치는 고양이 손이 무섭다!", enemies: [["털뭉치 버그", "끝까지 따라붙는 집착형"], ["레이저 포인터", "네 앞길을 먼저 점령"], ["진공청소기", "예측 불가 랜덤 돌진"], ["목욕 시간", "구석에서 조용히 대기"]] },
+      review: { headline: "브라운관을 뒤흔든 {stage}스테이지의 질주!", comment: "{score}점, 글리치 {eat}마리를 잡아먹은 화끈한 플레이였습니다. 전원 코인 타이밍이 특히 좋았고, 마지막엔 코너에서 포위당한 게 아쉬웠어요. 다음 판엔 전원 코인을 아껴 두었다가 글리치가 모였을 때 먹어 보세요.", grade: "A" },
+    },
+    en: {
+      basic: { title: "One Shot Arcade", hero: "Pixel Hero", tagline: "One coin, three lives, one photo!", enemies: [["Bug", "Red — chases you forever"], ["Noise", "Pink — cuts you off"], ["Lag", "Cyan — wanders at random"], ["Dead Pixel", "Orange — guards the corners"]] },
+      demo: { title: "Cat Chaos: Night of the CRT", hero: "Mochi the Cheese Cat", tagline: "Grab every treat coin — glitches fear the paw!", enemies: [["Hairball Bug", "Clingy chaser"], ["Laser Pointer", "Gets ahead of you"], ["Vacuum", "Random charges"], ["Bath Time", "Lurks in corners"]] },
+      review: { headline: "A blazing run to stage {stage}!", comment: "{score} points and {eat} glitches eaten — a fiery run. Your power-coin timing was sharp; getting cornered at the end was the only slip. Next time save a power coin until the glitches bunch up.", grade: "A" },
+    },
+  };
+  window.ART = { PAL, PRESETS, GLITCH, CAB };
+})();

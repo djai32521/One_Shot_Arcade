@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>원샷 아케이드 — 사진 한 장을 8비트 스프라이트로 바꿔 CRT 미로를 달리는 Google AI Studio(Gemini) 게임</title>
+<meta name="description" content="사진 한 장을 16×16 8비트 스프라이트로 바꿔 주인공으로 만들고, 브라운관(CRT) 느낌의 미로에서 픽셀 코인을 먹으며 글리치를 피하는 레트로 아케이드 게임. Gemini가 사진을 보고 게임 제목·주인공·적 이름을 지어 줍니다. 무료, 설치 없음, 한국어/영어.">
+<meta name="keywords" content="원샷 아케이드, 8비트 게임, 픽셀 아트, 사진 픽셀화, 레트로 게임, CRT, 미로 게임, 아케이드, Google AI Studio, Gemini API, AI 게임, pixel art, retro arcade">
+<link rel="canonical" href="https://djai32521.github.io/One_Shot_Arcade/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="원샷 아케이드 — 사진 한 장으로 만드는 8비트 게임">
+<meta property="og:description" content="내 사진이 8비트 주인공으로! CRT 미로에서 코인을 먹고 글리치를 피하세요. Gemini가 게임 캐비닛을 만들어 줍니다.">
+<meta property="og:url" content="https://djai32521.github.io/One_Shot_Arcade/">
+<meta property="og:image" content="https://djai32521.github.io/One_Shot_Arcade/og.png">
+<meta name="theme-color" content="#0b0a18">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"원샷 아케이드 (One Shot Arcade)","url":"https://djai32521.github.io/One_Shot_Arcade/","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":["ko","en"],"genre":"Retro arcade maze game","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"사진을 16×16 8비트 스프라이트로 바꿔 CRT 미로를 달리는 브라우저 레트로 게임. Google AI Studio의 Gemini API가 사진을 보고 캐비닛(제목·주인공·적)을 만들고 플레이를 해설합니다."}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">🕹️</span><div><b data-i18n="appName">원샷 아케이드</b><small data-i18n="tagline"></small></div></div>
+  <div class="tools">
+    <span id="demoBadge" class="badge" hidden>DEMO</span>
+    <button id="soundBtn" class="ghost icon" aria-label="sound">🔊</button>
+    <button id="langBtn" class="ghost" aria-label="language">EN</button>
+    <button id="keyBtn" class="ghost" data-i18n="apiKey">API 키</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <aside class="lab">
+    <h2 data-i18n="labTitle">스프라이트 연구소</h2>
+    <p class="muted" data-i18n="labSub"></p>
+    <div class="labrow">
+      <div class="photo"><img id="photoImg" alt=""><span id="photoNone">📷</span></div>
+      <div class="arrow">➜</div>
+      <canvas id="spriteCv" width="16" height="16" class="sprite"></canvas>
+    </div>
+    <div class="btns">
+      <label class="btn primary"><input type="file" id="fileIn" accept="image/*" hidden><span data-i18n="upload">📷 사진 올리기</span></label>
+      <button id="camBtn" class="ghost" data-i18n="webcam">🎥 웹캠 찰칵</button>
+    </div>
+    <div class="presets"><small data-i18n="presets">기본 캐릭터</small><div id="presetRow"></div></div>
+    <div class="btns">
+      <button id="aiSpriteBtn" class="ghost" data-i18n="aiSprite">✨ AI 픽셀 아트</button>
+      <button id="aiNameBtn" class="ghost" data-i18n="aiName">🧠 AI 캐비닛 만들기</button>
+    </div>
+    <div class="cab">
+      <div class="head"><b data-i18n="cabinet">오늘의 게임 캐비닛</b><span id="cabTag" class="tag"></span></div>
+      <h3 id="cabTitle"></h3>
+      <p class="tl" id="cabTag2"></p>
+      <div class="hero"><small data-i18n="heroLbl">주인공</small><b id="cabHero"></b></div>
+      <small data-i18n="enemiesLbl">글리치 4형제</small>
+      <ul id="cabEnemies"></ul>
+    </div>
+    <video id="camVid" playsinline muted hidden></video>
+  </aside>
+
+  <section class="cabinet">
+    <div class="marquee" id="marquee">ONE SHOT ARCADE</div>
+    <div class="screen" id="screen">
+      <div class="hud"><span><i data-i18n="score">SCORE</i> <b id="hScore">0</b></span><span><i data-i18n="hi">HI</i> <b id="hHi">0</b></span><span><i data-i18n="stage">STAGE</i> <b id="hStage">1</b></span><span><i data-i18n="lives">LIFE</i> <b id="hLives"></b></span></div>
+      <canvas id="cv" width="672" height="672"></canvas>
+      <div class="msg" id="msg"></div>
+      <div class="attract" id="attract">
+        <div class="blink" data-i18n="insert">INSERT COIN</div>
+        <h1 id="attTitle">ONE SHOT ARCADE</h1>
+        <canvas id="attSprite" width="16" height="16" class="sprite big"></canvas>
+        <button id="startBtn" class="primary big" data-i18n="pressStart">▶ START</button>
+        <ul class="howto"><li data-i18n="how1"></li><li data-i18n="how2"></li><li data-i18n="how3"></li><li data-i18n="how4"></li></ul>
+      </div>
+      <div class="crt" aria-hidden="true"></div>
+    </div>
+    <div class="pad" id="pad"><button data-d="up">▲</button><button data-d="left">◀</button><button data-d="right">▶</button><button data-d="down">▼</button></div>
+  </section>
+</main>
+
+<section id="endScr" class="overlay" hidden>
+  <div class="panel">
+    <div class="kick" data-i18n="gameover">GAME OVER</div>
+    <h1 id="endTitle"></h1>
+    <div class="kpis" id="endKpis"></div>
+    <div class="card report">
+      <div class="head"><h3 data-i18n="reviewTitle">AI 아케이드 해설</h3><button id="reviewBtn" class="primary sm" data-i18n="reviewBtn">해설 듣기</button></div>
+      <div id="review" class="muted" data-i18n="reviewEmpty"></div>
+    </div>
+    <div class="row"><button id="againBtn" class="primary big" data-i18n="again">🔁 한 판 더</button></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <span data-i18n="foot"></span>
+  <a href="https://github.com/djai32521/One_Shot_Arcade" target="_blank" rel="noopener">GitHub</a>
+</footer>
+
+<dialog id="keyDlg">
+  <form method="dialog">
+    <h3 data-i18n="keyTitle">Gemini API 키 설정</h3>
+    <p class="muted" data-i18n="keyHelp"></p>
+    <label>API Key<input id="keyIn" type="password" placeholder="AIza..." autocomplete="off"></label>
+    <label><span data-i18n="model">텍스트 모델</span>
+      <select id="modelSel">
+        <option value="gemini-4-neon" data-i18n="mNeon"></option>
+        <option value="gemini-4-carbon" data-i18n="mCarbon"></option>
+        <option value="gemini-helium" data-i18n="mHelium"></option>
+        <option value="custom" data-i18n="mCustom"></option>
+      </select>
+    </label>
+    <input id="modelIn" data-i18n-ph="customPh" hidden>
+    <label><span data-i18n="imgModel">이미지 모델</span><input id="imgModelIn" placeholder="gemini-nano-banana-3"></label>
+    <div class="row end"><button value="cancel" class="ghost" data-i18n="cancel">취소</button><button id="keySave" value="ok" class="primary" data-i18n="save">저장</button></div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast"></div>
+<script src="i18n.js"></script>
+<script src="sprites.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
