@@ -87,3 +87,11 @@ dialog input[hidden]{display:none}
   .foot{position:static;flex-direction:column;gap:2px}
 }
 [hidden]{display:none!important}
+/* 휴대폰 가로: 화면은 가운데, 방향 패드는 오른쪽에 */
+@media (orientation:landscape) and (max-height:500px) and (max-width:980px){
+  .top{padding:3px 10px}.brand small,.marquee,.foot{display:none}.tools button{padding:5px 10px}
+  .cabinet{position:relative;padding:0 0 10px}
+  .screen{width:calc((100svh - 76px)/1.07);padding:28px 6px 6px;border-radius:16px;box-shadow:0 0 0 5px #1c1a36,0 0 0 7px #34306a}
+  .hud{font-size:10px;left:10px;right:10px;top:9px}.attract{inset:28px 6px 6px;padding:6px;gap:6px}.attract .howto,.attract .sprite{display:none}.attract h1{font-size:18px}
+  .pad{position:absolute;right:max(6px,env(safe-area-inset-right));bottom:24px}
+}
